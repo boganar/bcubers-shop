@@ -40,7 +40,7 @@ const dr=$('#dr');
 function draw(){const ks=Object.keys(cart).filter(k=>cart[k]>0);
  $('#ls').innerHTML=ks.length?ks.map(k=>`<div class="li"><img src="img/hero${+k+1}.jpg" alt=""><div><b>${C[k][0]}</b><span class="muted">${C[k][1]} · ₹600</span></div>
  <div class="qty"><button data-cm="${k}" aria-label="Less">−</button><span>${cart[k]}</span><button data-cp="${k}" aria-label="More">+</button></div></div>`).join(''):'<p class="empty">Your cart is empty.</p>';
- $('#tot').textContent='₹'+(n()*600).toLocaleString('en-IN');$('#go').href=window.ORDER+'?q='+C.map((_,i)=>cart[i]||0).join(',');$('#go').style.opacity=n()?1:.5}
+ $('#tot').textContent='₹'+(n()*600).toLocaleString('en-IN');$('#go').href=window.ORDER+'?'+C.map((c,i)=>cart[i]>0?c[1].toLowerCase().split(/\s+/).join('_')+'='+cart[i]:'').filter(Boolean).join('&');$('#go').style.opacity=n()?1:.5}
 $('#ls').addEventListener('click',e=>{const d=e.target.dataset;if(d.cm){cart[d.cm]--;if(cart[d.cm]<=0)delete cart[d.cm]}else if(d.cp){cart[d.cp]=Math.min(100,cart[d.cp]+1)}else return;save();badge();draw()});
 dr.querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>dr.classList.remove('on'));
 $('#go').addEventListener('click',e=>{if(!n()){e.preventDefault();toast('Add a calendar first')}});
