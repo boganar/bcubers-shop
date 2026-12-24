@@ -7,18 +7,18 @@ a{color:var(--acc)}img{max-width:100%;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .ann{background:var(--acc);color:#eef2ec;text-align:center;font-size:13.5px;padding:8px 12px}
 header{background:rgba(247,243,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.hd{max-width:1240px;margin:auto;display:flex;align-items:center;gap:24px;padding:10px 20px}.hd .logo img{height:50px}
+.hd{max-width:1240px;margin:auto;display:flex;align-items:center;gap:24px;padding:10px 20px}.hd .logo img{height:66px}
 .hd nav{margin-left:auto;display:flex;gap:26px;font-size:15px}.hd nav a{color:var(--ink);text-decoration:none;position:relative}
 .hd nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1.5px;background:var(--acc);transition:right .3s}.hd nav a:hover:after{right:0}
 .icon{background:none;border:0;cursor:pointer;position:relative;padding:10px;color:var(--ink);display:inline-flex}.icon svg{width:24px;height:24px}
 .badge{position:absolute;top:2px;right:0;background:var(--warm);color:#fff;font-size:11px;font-weight:700;border-radius:10px;min-width:18px;height:18px;display:grid;place-items:center;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}.badge.on{transform:scale(1)}
-@media(max-width:760px){.hd nav{display:none}.hd .r{margin-left:auto}.hd .logo img{height:42px}}
+@media(max-width:760px){.hd nav{display:none}.hd .r{margin-left:auto}.hd .logo img{height:54px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:#fff;border:0;text-decoration:none;padding:13px 26px;border-radius:4px;font:600 15.5px 'Manrope',sans-serif;cursor:pointer;transition:background .2s,transform .2s;min-height:46px}
 .btn:hover{background:var(--acc2);transform:translateY(-1px)}.btn.line{background:transparent;color:var(--ink);border:1px solid var(--ink)}.btn.line:hover{background:var(--ink);color:#fff}
 .doc{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:36px clamp(20px,4vw,48px);max-width:860px;margin:44px auto}
 .doc h1{font-size:40px;margin-bottom:6px}.doc h2{color:var(--acc);font-size:22px;margin-top:28px}.muted{color:var(--mut);font-size:14px}
 footer{background:#24342b;color:#cfd8d1;padding:48px 20px 24px;font-size:15px}footer .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}
-footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}footer img{height:50px;margin-bottom:10px}footer h4{color:#fff;margin:0 0 10px;font:600 15px 'Manrope',sans-serif}
+footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}footer img{height:74px;margin-bottom:14px;border-radius:6px}footer h4{color:#fff;margin:0 0 10px;font:600 15px 'Manrope',sans-serif}
 footer .cp{max-width:1240px;margin:30px auto 0;border-top:1px solid #3a4d41;padding-top:16px;font-size:13px}
 .wa{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.2);z-index:30;transition:transform .2s}.wa:hover{transform:scale(1.08)}.wa svg{width:30px;height:30px;fill:#fff}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
