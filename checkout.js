@@ -1,0 +1,40 @@
+{
+const C=window.CALS,$=s=>document.querySelector(s),P=600;let cart={};
+try{cart=JSON.parse(localStorage.getItem('bbbcart')||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('bbbcart',JSON.stringify(cart))}catch(e){}};
+const count=()=>C.reduce((a,_,i)=>a+(cart[i]||0),0),rs=n=>'₹'+n.toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const api=async d=>{const r=await fetch(window.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});return r.json()};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const WA='<a href="https://wa.me/919514620640">WhatsApp us</a>';
+const msg=t=>{const m=$('#msg');m.innerHTML=t;m.classList.toggle('on',!!t)};
+let busy=false;
+function draw(){const n=count();
+ $('#ls').innerHTML=n?C.map((c,i)=>cart[i]>0?`<div class="li"><img src="img/hero${i+1}.jpg" alt=""><div><b>${c[0]}</b><span class="muted">${c[1]} · ₹${P}</span></div><div class="qty"><button type="button" data-m="${i}" aria-label="One less ${c[1]}">−</button><span>${cart[i]}</span><button type="button" data-p="${i}" aria-label="One more ${c[1]}">+</button></div></div>`:'').join(''):'<p class="empty">Your cart is empty.<br><a href="index.html#shop">Choose a calendar</a></p>';
+ $('#tot').textContent=rs(n*P);if(!busy){$('#pay').textContent=n?`Pay ${rs(n*P)}`:'Pay';$('#pay').disabled=!n}}
+$('#ls').addEventListener('click',e=>{const d=e.target.dataset;if(busy)return;if(d.m){if(--cart[d.m]<=0)delete cart[d.m]}else if(d.p)cart[d.p]=Math.min(100,cart[d.p]+1);else return;save();draw()});
+const ok={name:v=>v.length>1,phone:v=>/^[6-9]\d{9}$/.test(v.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,'')),email:v=>!v||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),address:v=>v.length>7,city:v=>v.length>1,pincode:v=>/^[1-9]\d{5}$/.test(v)};
+const chk=el=>{const f=ok[el.name],b=!!f&&!f(el.value.trim());el.classList.toggle('er',b);el.setAttribute('aria-invalid',b);return !b};
+$('#fm').addEventListener('focusout',e=>{if(e.target.name&&e.target.value)chk(e.target)});
+$('#fm').addEventListener('input',e=>{if(e.target.classList.contains('er'))chk(e.target)});
+function lock(t){busy=!!t;$('#pay').disabled=busy;if(t)$('#pay').textContent=t;else draw()}
+$('#fm').addEventListener('submit',async e=>{e.preventDefault();if(busy||!count())return;msg('');
+ const els=[...e.target.elements].filter(x=>x.name),bad=els.filter(x=>!chk(x));if(bad.length){bad[0].focus();return}
+ if(!window.Cashfree){msg('The payment window did not load. Check your connection and refresh the page.');return}
+ const d={action:'create',cart};els.forEach(x=>d[x.name]=x.value.trim());lock('Opening payment…');
+ let r;try{r=await api(d)}catch(x){lock();msg('We could not reach our server. You have not been charged. Please try again.');return}
+ if(!r.ok){lock();msg(esc(r.error));return}
+ let res={};try{res=await Cashfree({mode:r.mode}).checkout({paymentSessionId:r.session,redirectTarget:'_modal'})||{}}catch(x){res={error:x}}
+ if(res.redirect)return;
+ lock('Checking your payment…');await finish(r.order,res.error?2:8)});
+async function finish(id,tries){let s={};
+ for(let k=0;k<tries;k++){try{s=await api({action:'status',order:id})}catch(x){s={}}
+  if(s.status&&s.status!=='PENDING'||s.ok===false)break;await wait(2500)}
+ if(s.status==='PAID'){cart={};save();screen('Thank you!','Your pre-booking is confirmed. We print to order and dispatch in the first week of January.',id,'<a class="btn" href="index.html">Back to the shop</a>');return}
+ lock();if(s.status==='CHECK AMOUNT'){screen('Payment received','We need to check the amount on this order. '+WA+' with your order number and we will sort it out.',id,'');return}
+ msg(`Payment for order <b>${esc(id)}</b> is not confirmed. If money has left your account, do not pay again: ${WA} with this order number. Otherwise you can try again.`)}
+function screen(h,p,id,b){$('#co').innerHTML=`<div class="box done"><h1 tabindex="-1">${h}</h1><p>${p}</p><div class="no">Order ${esc(id)}</div><p class="muted">Please take a screenshot of this order number.</p>${b}</div>`;$('#co h1').focus({preventScroll:true});scrollTo({top:0,behavior:'instant'})}
+draw();
+const back=new URLSearchParams(location.search).get('order_id');
+if(back&&/^(TEST-)?BC63\d{1,8}$/.test(back)){history.replaceState(null,'',location.pathname);lock('Checking your payment…');finish(back,8)}
+}
