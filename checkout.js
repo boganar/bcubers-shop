@@ -30,7 +30,7 @@ $('#fm').addEventListener('submit',async e=>{e.preventDefault();if(busy||!count(
 async function finish(id,tries){let s={};
  for(let k=0;k<tries;k++){try{s=await api({action:'status',order:id})}catch(x){s={}}
   if(s.status&&s.status!=='PENDING'||s.ok===false)break;await wait(2500)}
- if(s.status==='PAID'){cart={};save();screen('Thank you!','Your pre-booking is confirmed. We print to order and dispatch in the first week of January.',id,'<a class="btn" href="index.html">Back to the shop</a>');return}
+ if(s.status==='PAID'){cart={};save();screen('Thank you!','Your pre-booking is confirmed. We print to order and dispatch in the first week of January.</p><p>We have emailed your confirmation. <b>If you don\'t see it in a few minutes, check your Spam folder</b> and tap Not spam.</p><p>Please add <b>bogansevents@gmail.com</b> to your contacts so our order updates reach your inbox.',id,'<a class="btn" href="index.html">Back to the shop</a>');return}
  lock();if(s.status==='CHECK AMOUNT'){screen('Payment received','We need to check the amount on this order. '+WA+' with your order number and we will sort it out.',id,'');return}
  msg(`Payment for order <b>${esc(id)}</b> is not confirmed. If money has left your account, do not pay again: ${WA} with this order number. Otherwise you can try again.`)}
 function screen(h,p,id,b){$('#co').innerHTML=`<div class="box done"><h1 tabindex="-1">${h}</h1><p>${p}</p><div class="no">Order ${esc(id)}</div><p class="muted">Please take a screenshot of this order number.</p>${b}</div>`;$('#co h1').focus({preventScroll:true});scrollTo({top:0,behavior:'instant'})}
