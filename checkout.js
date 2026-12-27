@@ -13,7 +13,7 @@ function draw(){const n=count();
  $('#ls').innerHTML=n?C.map((c,i)=>cart[i]>0?`<div class="li"><img src="img/hero${i+1}.jpg" alt=""><div><b>${c[0]}</b><span class="muted">${c[1]} · ₹${P}</span></div><div class="qty"><button type="button" data-m="${i}" aria-label="One less ${c[1]}">−</button><span>${cart[i]}</span><button type="button" data-p="${i}" aria-label="One more ${c[1]}">+</button></div></div>`:'').join(''):'<p class="empty">Your cart is empty.<br><a href="index.html#shop">Choose a calendar</a></p>';
  $('#tot').textContent=rs(n*P);if(!busy){$('#pay').textContent=n?`Pay ${rs(n*P)}`:'Pay';$('#pay').disabled=!n}}
 $('#ls').addEventListener('click',e=>{const d=e.target.dataset;if(busy)return;if(d.m){if(--cart[d.m]<=0)delete cart[d.m]}else if(d.p)cart[d.p]=Math.min(100,cart[d.p]+1);else return;save();draw()});
-const ok={name:v=>v.length>1,phone:v=>/^[6-9]\d{9}$/.test(v.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,'')),email:v=>!v||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),address:v=>v.length>7,city:v=>v.length>1,pincode:v=>/^[1-9]\d{5}$/.test(v)};
+const ok={name:v=>v.length>1,phone:v=>/^[6-9]\d{9}$/.test(v.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,'')),email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),address:v=>v.length>7,city:v=>v.length>1,pincode:v=>/^[1-9]\d{5}$/.test(v)};
 const chk=el=>{const f=ok[el.name],b=!!f&&!f(el.value.trim());el.classList.toggle('er',b);el.setAttribute('aria-invalid',b);return !b};
 $('#fm').addEventListener('focusout',e=>{if(e.target.name&&e.target.value)chk(e.target)});
 $('#fm').addEventListener('input',e=>{if(e.target.classList.contains('er'))chk(e.target)});
