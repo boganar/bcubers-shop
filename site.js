@@ -1,5 +1,5 @@
 {
-const C=window.CALS||[],$=s=>document.querySelector(s),cart={},P=599;
+const C=window.CALS||[],$=s=>document.querySelector(s),cart={},P=699;
 try{Object.assign(cart,JSON.parse(localStorage.getItem('bbbcart')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('bbbcart',JSON.stringify(cart))}catch(e){}};
 const n=()=>Object.values(cart).reduce((a,b)=>a+b,0);

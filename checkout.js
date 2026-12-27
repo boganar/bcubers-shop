@@ -1,5 +1,5 @@
 {
-const C=window.CALS,$=s=>document.querySelector(s),P=599;let cart={};
+const C=window.CALS,$=s=>document.querySelector(s),P=699;let cart={};
 try{cart=JSON.parse(localStorage.getItem('bbbcart')||'{}')||{}}catch(e){}
 const save=()=>{try{localStorage.setItem('bbbcart',JSON.stringify(cart))}catch(e){}};
 const count=()=>C.reduce((a,_,i)=>a+(cart[i]||0),0),rs=n=>'₹'+n.toLocaleString('en-IN');
