@@ -6,7 +6,7 @@ const count=()=>C.reduce((a,_,i)=>a+(cart[i]||0),0),rs=n=>'₹'+n.toLocaleString
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const api=async d=>{const r=await fetch(window.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});return r.json()};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const WA='<a href="https://wa.me/919514620640">WhatsApp us</a>';
+const WA='<a href="https://wa.me/919003731939">WhatsApp us</a>';
 const msg=t=>{const m=$('#msg');m.innerHTML=t;m.classList.toggle('on',!!t)};
 let busy=false;
 function draw(){const n=count();
