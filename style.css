@@ -37,3 +37,4 @@ footer .cp{max-width:1240px;margin:30px auto 0;border-top:1px solid #3a4d41;padd
 .empty{color:var(--mut);text-align:center;padding:40px 0}
 .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px;background:#fff;height:46px}.qty button{border:0;background:none;width:40px;height:44px;font-size:19px;cursor:pointer;color:var(--ink)}.qty span{min-width:26px;text-align:center;font-weight:700}
 .li .qty{height:38px}.li .qty button{width:32px;height:36px}
+.cbo{display:flex;justify-content:space-between;gap:12px;margin:12px 0 0;padding:10px 12px;border-radius:6px;background:#fff1cc;color:#24342b;font-weight:600;font-size:15px}
