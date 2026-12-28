@@ -5,7 +5,12 @@ h1,h2,h3{font-family:'Prata','Noto Serif Tamil',serif;font-weight:400;line-heigh
 em{font-family:'Playfair Display',serif;font-style:italic;color:var(--warm)}
 a{color:var(--acc)}img{max-width:100%;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.ann{background:var(--acc);color:#eef2ec;text-align:center;font-size:13.5px;padding:8px 12px}
+.ann{background:var(--acc);color:#fff;overflow:hidden;padding:11px 0}
+.tk{display:flex;align-items:center;width:max-content;white-space:nowrap;animation:tk 60s linear infinite}@media(hover:hover){.ann:hover .tk{animation-play-state:paused}}
+.tk b{font-size:19px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1;background:#ffd978;color:#24342b;border-radius:5px;padding:8px 14px;margin-right:22px}
+.tk i{font-style:normal;font-weight:700;font-size:17px;margin-right:22px}.tk i+i:before{content:"•";margin-right:22px;color:#ffd978}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media(max-width:600px){.ann{padding:9px 0}.tk{animation-duration:48s}.tk b{font-size:17px}.tk i{font-size:16px}}
 header{background:rgba(247,243,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .hd{max-width:1240px;margin:auto;display:flex;align-items:center;gap:24px;padding:10px 20px}.hd .logo img{height:66px}
 .hd nav{margin-left:auto;display:flex;gap:26px;font-size:15px}.hd nav a{color:var(--ink);text-decoration:none;position:relative}
